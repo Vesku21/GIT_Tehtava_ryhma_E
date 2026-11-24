@@ -4,7 +4,7 @@ import java.util.Scanner;
 public class RockPaperScissors {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Rock Paper Scissors!");
+        System.out.println("Let´s play Rock Paper Scissors!");
         System.out.println("How many rounds of Rock-Paper-Scissors would you like to play?");
         int rounds = Integer.parseInt(scanner.nextLine());
 
