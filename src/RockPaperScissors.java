@@ -15,7 +15,7 @@ public class RockPaperScissors {
 
     static void playRockPaperScissors(Scanner scanner) {
         // Getting input from the user
-        System.out.println("Make a move! (rock/paper/scissors)");
+        System.out.println("Make a move! Type (rock/paper/scissors)");
         String playerMove = scanner.nextLine();
 
         // Getting input from the computer
