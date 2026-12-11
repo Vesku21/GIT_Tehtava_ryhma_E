@@ -8,12 +8,24 @@ public class RockPaperScissors {
         System.out.println("How many rounds of Rock-Paper-Scissors would you like to play?");
         int rounds = Integer.parseInt(scanner.nextLine());
 
+        int playerScore = 0;
+        int computerScore = 0;
+
         for (int i = 0; i < rounds; i++) {
-            playRockPaperScissors(scanner);
+            int result = playRockPaperScissors(scanner);
+
+            if (result == 1) {
+                playerScore++;
+            } else if (result == -1) {
+                computerScore++;
+            }
+
+            System.out.printf("Score after round %d: Player %d - %d Computer%n%n",
+                i + 1, playerScore, computerScore);
         }
     }
 
-    static void playRockPaperScissors(Scanner scanner) {
+    static int playRockPaperScissors(Scanner scanner) {
         // Getting input from the user
         System.out.println("Make a move! Type (rock/paper/scissors)");
         String playerMove = scanner.nextLine();
@@ -35,10 +47,13 @@ public class RockPaperScissors {
         // Print results
         if (playerMove.equals(computerMove)) {
             System.out.println("It's a draw!");
+            return 0;
         } else if (playerWins(playerMove, computerMove)) {
             System.out.println("Player wins!");
+            return 1;
         } else {
             System.out.println("Computer wins!");
+            return -1;
         }
     }
 
